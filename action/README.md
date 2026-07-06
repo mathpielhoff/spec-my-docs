@@ -1,7 +1,7 @@
-# Validate Docs (SpecDocs) — GitHub Action
+# Validate Docs (SpecMyDoc) — GitHub Action
 
 Validates the specs and tickets in your `/docs` directory against the
-[SpecDocs standard](../spec/standard.md). The job fails when any document is
+[SpecMyDoc standard](../spec/standard.md). The job fails when any document is
 invalid, with errors pointing at the file, line, and field.
 
 ## Usage
@@ -28,8 +28,8 @@ jobs:
 | Input            | Default  | Description                                              |
 | ---------------- | -------- | -------------------------------------------------------- |
 | `path`           | `docs`   | Path to the docs directory to validate.                  |
-| `version`        | `latest` | `specdocs` version to install from PyPI.                 |
-| `python-version` | `3.12`   | Python version used to run specdocs.                     |
+| `version`        | `latest` | `specmydoc` version to install from PyPI.                 |
+| `python-version` | `3.12`   | Python version used to run specmydoc.                     |
 
 ## Example with a custom path
 

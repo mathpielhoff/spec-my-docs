@@ -13,7 +13,7 @@ labels: bug
 
 ## Environment
 
-- specdocs version (`specdocs --version`):
+- specmydoc version (`specmydoc --version`):
 - Python version:
 - OS:
 

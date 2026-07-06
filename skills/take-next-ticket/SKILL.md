@@ -10,7 +10,7 @@ description: >-
 
 # Take the next ticket
 
-You are working in a repository that follows the SpecDocs standard: specs and
+You are working in a repository that follows the SpecMyDoc standard: specs and
 tickets live as markdown files with YAML frontmatter under `docs/`
 (see `docs/architecture.md`, `docs/product/`, `docs/tickets/`).
 
@@ -18,11 +18,11 @@ tickets live as markdown files with YAML frontmatter under `docs/`
 
 Try these in order; use the first that works:
 
-1. **MCP** — if a SpecDocs MCP server is configured (tools like
+1. **MCP** — if a SpecMyDoc MCP server is configured (tools like
    `next_ticket` / `get_ticket`), use it: it is the source of truth when
    present.
-2. **CLI** — if the `specdocs` CLI is installed:
-   `specdocs next docs --format json`
+2. **CLI** — if the `specmydoc` CLI is installed:
+   `specmydoc next docs --format json`
 3. **Files** — otherwise, read the frontmatter of every file in
    `docs/tickets/`. Candidates have `status: ready` and every ticket in their
    `depends_on` either `status: done` or located in `docs/archive/`. Pick the
@@ -80,7 +80,7 @@ When every acceptance criterion is met and the test suite passes:
 1. Check off the satisfied criteria in the ticket body (`- [x]`).
 2. Set `status: review` and update `updated:`.
 3. Commit: `docs(tkt-042): move to review`.
-4. If the `specdocs` CLI is available, run `specdocs validate docs` and fix
+4. If the `specmydoc` CLI is available, run `specmydoc validate docs` and fix
    any errors it reports.
 
 Finish by summarizing for the user: what was implemented, how each acceptance

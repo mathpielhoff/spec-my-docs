@@ -3,7 +3,7 @@ from __future__ import annotations
 import pytest
 
 from conftest import make_epic, make_ticket, write_doc
-from specdocs.ids import existing_ids, next_id
+from specmydoc.ids import existing_ids, next_id
 
 
 def test_next_id_on_empty_tree(docs_root):

@@ -13,7 +13,7 @@ First public release. Implements **standard v1.0**.
 - **Standard v1.0** (`spec/standard.md`): the `/docs` layout, frontmatter
   contracts for tickets, epics and decisions (JSON Schemas in
   `spec/schemas/`), status lifecycles, naming and archiving conventions.
-- **CLI** (`specdocs` on PyPI): `init`, `validate` (text/JSON, CI-friendly
+- **CLI** (`specmydoc` on PyPI): `init`, `validate` (text/JSON, CI-friendly
   exit codes), `next`, `new ticket` / `new epic` with auto IDs, `archive`
   with dry-run default.
 - **GitHub Action** (`action/`): composite action validating `/docs` on push

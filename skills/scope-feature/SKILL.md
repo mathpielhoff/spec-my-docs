@@ -2,14 +2,14 @@
 name: scope-feature
 description: >-
   Scope a feature through dialogue, then generate an epic and its tickets in
-  /docs, validated against the SpecDocs standard. Use when the user says
+  /docs, validated against the SpecMyDoc standard. Use when the user says
   "let's scope X", "break this feature down", "plan this feature", or brings
   a feature idea that is bigger than one ticket.
 ---
 
 # Scope a feature
 
-You are working in a repository that follows the SpecDocs standard (epics in
+You are working in a repository that follows the SpecMyDoc standard (epics in
 `docs/product/`, tickets in `docs/tickets/`, markdown with YAML
 frontmatter). Your job is to turn a feature idea into an epic plus a set of
 implementable tickets — through dialogue, not by monologue-generating a plan
@@ -46,8 +46,8 @@ adjust before creating anything.
 
 ## 3. Create the files
 
-Prefer, in order: a SpecDocs MCP server if configured; the `specdocs` CLI
-(`specdocs new epic "Title"`, then `specdocs new ticket "Title" --epic ep-NNN`);
+Prefer, in order: a SpecMyDoc MCP server if configured; the `specmydoc` CLI
+(`specmydoc new epic "Title"`, then `specmydoc new ticket "Title" --epic ep-NNN`);
 otherwise create the files manually — next free ids come from scanning
 `docs/product/`, `docs/tickets/` **and** `docs/archive/`; file names are
 `<id>-<slug>.md`.
@@ -66,7 +66,7 @@ exactly what `draft` status is for.
 
 ## 4. Validate and hand over
 
-1. If the `specdocs` CLI is available: `specdocs validate docs` — fix every
+1. If the `specmydoc` CLI is available: `specmydoc validate docs` — fix every
    error it reports (it checks ids, references, file names, and schemas).
 2. Commit: `docs(ep-NNN): scope <feature>` including all created files.
 3. Present the result: the epic, the tickets in suggested implementation

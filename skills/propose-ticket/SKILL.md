@@ -9,7 +9,7 @@ description: >-
 
 # Propose a ticket
 
-You are working in a repository that follows the SpecDocs standard (tickets
+You are working in a repository that follows the SpecMyDoc standard (tickets
 as markdown with YAML frontmatter under `docs/tickets/`).
 
 Your job: capture an idea as a well-formed **draft** ticket — not to
@@ -35,8 +35,8 @@ one or two targeted questions first.
 
 Prefer, in order:
 
-1. **MCP** — a SpecDocs MCP server's create-ticket tool, if configured.
-2. **CLI** — `specdocs new ticket "Title" [--epic ep-007] [--priority 3]`,
+1. **MCP** — a SpecMyDoc MCP server's create-ticket tool, if configured.
+2. **CLI** — `specmydoc new ticket "Title" [--epic ep-007] [--priority 3]`,
    then edit the generated file to fill in the body sections.
 3. **Manually** — determine the next free id by scanning `docs/tickets/`
    **and** `docs/archive/` (and frontmatter ids) for the highest `tkt-NNN`,
@@ -81,7 +81,7 @@ honest gaps beats a fake-ready spec.
 
 ## 4. Validate and commit
 
-- If the `specdocs` CLI is available: `specdocs validate docs` and fix any
+- If the `specmydoc` CLI is available: `specmydoc validate docs` and fix any
   reported errors.
 - Commit: `docs(tkt-043): propose ticket`.
 

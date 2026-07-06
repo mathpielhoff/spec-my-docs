@@ -1,4 +1,4 @@
-from specdocs.cli import main
+from specmydoc.cli import main
 
 if __name__ == "__main__":
     main()

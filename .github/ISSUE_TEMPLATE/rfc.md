@@ -1,6 +1,6 @@
 ---
 name: "RFC: standard change"
-about: Propose a change to the SpecDocs standard (spec/standard.md)
+about: Propose a change to the SpecMyDoc standard (spec/standard.md)
 title: "RFC: "
 labels: rfc
 ---

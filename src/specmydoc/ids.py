@@ -1,4 +1,4 @@
-"""ID generation for SpecDocs documents.
+"""ID generation for SpecMyDoc documents.
 
 IDs are sequential per prefix (``tkt-042``, ``ep-007``, ``dec-003``) and are
 never reused: the scan that determines the next free number includes
@@ -10,7 +10,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from specdocs.parser import ParseError, parse_file
+from specmydoc.parser import ParseError, parse_file
 
 ID_PATTERN = re.compile(r"^(tkt|ep|dec)-(\d{3,})")
 

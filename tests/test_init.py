@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from specdocs.init import init_docs
-from specdocs.validator import validate_docs
+from specmydoc.init import init_docs
+from specmydoc.validator import validate_docs
 
 
 def test_init_creates_full_tree(tmp_path):

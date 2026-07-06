@@ -1,8 +1,8 @@
-name: "Validate Docs (SpecDocs)"
+name: "Validate Docs (SpecMyDoc)"
 description: >-
-  Validate the specs and tickets in your /docs directory against the SpecDocs
+  Validate the specs and tickets in your /docs directory against the SpecMyDoc
   standard. Fails the job when any document is invalid.
-author: "SpecDocs contributors"
+author: "SpecMyDoc contributors"
 branding:
   icon: "check-square"
   color: "blue"
@@ -14,12 +14,12 @@ inputs:
     default: "docs"
   version:
     description: >-
-      specdocs version to install from PyPI (e.g. "0.1.0"), or "latest" for
+      specmydoc version to install from PyPI (e.g. "0.1.0"), or "latest" for
       the newest release.
     required: false
     default: "latest"
   python-version:
-    description: "Python version used to run specdocs."
+    description: "Python version used to run specmydoc."
     required: false
     default: "3.12"
 
@@ -31,15 +31,15 @@ runs:
       with:
         python-version: ${{ inputs.python-version }}
 
-    - name: Install specdocs
+    - name: Install specmydoc
       shell: bash
       run: |
         if [ "${{ inputs.version }}" = "latest" ]; then
-          python -m pip install --quiet specdocs
+          python -m pip install --quiet specmydoc
         else
-          python -m pip install --quiet "specdocs==${{ inputs.version }}"
+          python -m pip install --quiet "specmydoc==${{ inputs.version }}"
         fi
 
     - name: Validate docs
       shell: bash
-      run: specdocs validate "${{ inputs.path }}"
+      run: specmydoc validate "${{ inputs.path }}"

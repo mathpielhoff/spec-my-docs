@@ -5,7 +5,7 @@ import json
 from click.testing import CliRunner
 
 from conftest import make_epic, make_ticket
-from specdocs.cli import main
+from specmydoc.cli import main
 
 
 def run(*args):
@@ -15,7 +15,7 @@ def run(*args):
 def test_version():
     result = run("--version")
     assert result.exit_code == 0
-    assert "specdocs" in result.output
+    assert "specmydoc" in result.output
     assert "standard v1.0" in result.output
 
 
@@ -115,4 +115,4 @@ def test_archive_nothing_to_do(docs_root):
 def test_help_shows_examples():
     result = run("--help")
     assert result.exit_code == 0
-    assert "specdocs init" in result.output
+    assert "specmydoc init" in result.output
