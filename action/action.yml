@@ -1,0 +1,45 @@
+name: "Validate Docs (SpecDocs)"
+description: >-
+  Validate the specs and tickets in your /docs directory against the SpecDocs
+  standard. Fails the job when any document is invalid.
+author: "SpecDocs contributors"
+branding:
+  icon: "check-square"
+  color: "blue"
+
+inputs:
+  path:
+    description: "Path to the docs directory to validate."
+    required: false
+    default: "docs"
+  version:
+    description: >-
+      specdocs version to install from PyPI (e.g. "0.1.0"), or "latest" for
+      the newest release.
+    required: false
+    default: "latest"
+  python-version:
+    description: "Python version used to run specdocs."
+    required: false
+    default: "3.12"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install specdocs
+      shell: bash
+      run: |
+        if [ "${{ inputs.version }}" = "latest" ]; then
+          python -m pip install --quiet specdocs
+        else
+          python -m pip install --quiet "specdocs==${{ inputs.version }}"
+        fi
+
+    - name: Validate docs
+      shell: bash
+      run: specdocs validate "${{ inputs.path }}"

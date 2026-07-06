@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    name: Lint (ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install ruff
+      - run: ruff check src tests
+
+  test:
+    name: Tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install -e ".[dev]"
+      - run: pytest
+
+  dogfood:
+    name: Dogfood (validate our own example with specdocs)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install .
+      - name: Validate the todo-app example
+        run: specdocs validate examples/todo-app/docs
+      - name: Show the next ticket of the example
+        run: specdocs next examples/todo-app/docs
+      - name: Smoke-test init on a fresh tree
+        run: |
+          specdocs init "$RUNNER_TEMP/smoke/docs"
+          specdocs validate "$RUNNER_TEMP/smoke/docs"
+          specdocs next "$RUNNER_TEMP/smoke/docs"
