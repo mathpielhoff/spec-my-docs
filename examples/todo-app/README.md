@@ -1,8 +1,8 @@
 # Example: todo-app
 
 A realistic, fully-populated `/docs` tree for a small (fictional) todo web
-app, following the [SpecDocs standard](../../spec/standard.md). This example
-is validated in CI by `specdocs validate` — the framework dogfoods itself.
+app, following the [SpecMyDoc standard](../../spec/standard.md). This example
+is validated in CI by `specmydoc validate` — the framework dogfoods itself.
 
 Things to look at:
 
@@ -19,7 +19,7 @@ Things to look at:
 Try it:
 
 ```bash
-specdocs validate examples/todo-app/docs
-specdocs next examples/todo-app/docs      # → tkt-006 (priority 1)
-specdocs archive examples/todo-app/docs   # dry-run: would archive tkt-002
+specmydoc validate examples/todo-app/docs
+specmydoc next examples/todo-app/docs      # → tkt-006 (priority 1)
+specmydoc archive examples/todo-app/docs   # dry-run: would archive tkt-002
 ```

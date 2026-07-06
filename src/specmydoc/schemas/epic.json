@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/mathpielhoff/spec-my-docs/blob/main/spec/schemas/epic.json",
-  "title": "SpecDocs Epic (standard v1.0)",
+  "title": "SpecMyDoc Epic (standard v1.0)",
   "description": "Frontmatter contract for an epic file (product/ep-*.md).",
   "type": "object",
   "required": ["id", "title", "status"],

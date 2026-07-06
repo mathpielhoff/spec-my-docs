@@ -10,8 +10,8 @@ from __future__ import annotations
 import json
 
 from conftest import REPO_ROOT
-from specdocs.ops import find_next_ticket
-from specdocs.validator import validate_docs
+from specmydoc.ops import find_next_ticket
+from specmydoc.validator import validate_docs
 
 EXAMPLE_DOCS = REPO_ROOT / "examples" / "todo-app" / "docs"
 
@@ -35,7 +35,7 @@ def test_spec_schemas_match_packaged_schemas():
             (REPO_ROOT / "spec" / "schemas" / f"{name}.json").read_text(encoding="utf-8")
         )
         packaged = json.loads(
-            (REPO_ROOT / "src" / "specdocs" / "schemas" / f"{name}.json").read_text(
+            (REPO_ROOT / "src" / "specmydoc" / "schemas" / f"{name}.json").read_text(
                 encoding="utf-8"
             )
         )
@@ -45,7 +45,7 @@ def test_spec_schemas_match_packaged_schemas():
 def test_root_templates_match_packaged_templates():
     for name in ("architecture", "epic", "ticket", "decision"):
         canonical = (REPO_ROOT / "templates" / f"{name}.md").read_text(encoding="utf-8")
-        packaged = (REPO_ROOT / "src" / "specdocs" / "templates" / f"{name}.md").read_text(
+        packaged = (REPO_ROOT / "src" / "specmydoc" / "templates" / f"{name}.md").read_text(
             encoding="utf-8"
         )
         assert canonical == packaged, f"templates/{name}.md differs from the packaged template"

@@ -1,4 +1,4 @@
-# The SpecDocs Standard
+# The SpecMyDoc Standard
 
 **Version 1.0** · Status: stable · License: MIT
 
@@ -18,7 +18,7 @@ Coding agents are only as good as the context you hand them. Today that
 context lives in issue trackers, wikis, and chat threads — outside the
 repository, behind APIs, invisible to `git clone`.
 
-SpecDocs moves it into the repo:
+SpecMyDoc moves it into the repo:
 
 - **Specs next to code.** A `/docs` directory holds the product specs, the
   work queue, and the architectural decisions. An agent (or a new teammate)
@@ -204,7 +204,7 @@ Decision bodies SHOULD contain `## Context`, `## Decision`, `## Consequences`.
 
 ## 5. Validation
 
-A conforming validator (such as `specdocs validate`) MUST report:
+A conforming validator (such as `specmydoc validate`) MUST report:
 
 1. Files in typed directories with missing, unterminated, or invalid YAML
    frontmatter, or frontmatter that is not a mapping.
@@ -249,5 +249,5 @@ it, and validation tells you whether it did so correctly.
 
 That is the promise: **your specs are yours, in your repo, in a format any
 tool can implement from this document alone.** If you build a tool on
-SpecDocs, we would love to [hear about
+SpecMyDoc, we would love to [hear about
 it](https://github.com/mathpielhoff/spec-my-docs/issues).

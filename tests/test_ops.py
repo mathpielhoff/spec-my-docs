@@ -3,8 +3,8 @@ from __future__ import annotations
 import pytest
 
 from conftest import make_epic, make_ticket
-from specdocs.ops import archive_done, create_epic, create_ticket, find_next_ticket, slugify
-from specdocs.validator import validate_docs
+from specmydoc.ops import archive_done, create_epic, create_ticket, find_next_ticket, slugify
+from specmydoc.validator import validate_docs
 
 
 class TestSlugify:

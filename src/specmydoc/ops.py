@@ -12,8 +12,8 @@ import re
 from importlib import resources
 from pathlib import Path
 
-from specdocs.ids import next_id
-from specdocs.parser import Document, ParseError, parse_file, parse_text
+from specmydoc.ids import next_id
+from specmydoc.parser import Document, ParseError, parse_file, parse_text
 
 DEFAULT_PRIORITY = 3
 
@@ -27,7 +27,7 @@ def slugify(title: str) -> str:
 
 def _template_body(name: str) -> str:
     """Return the markdown body (sections) of a packaged template."""
-    text = resources.files("specdocs").joinpath("templates", f"{name}.md").read_text(
+    text = resources.files("specmydoc").joinpath("templates", f"{name}.md").read_text(
         encoding="utf-8"
     )
     _, body, _ = parse_text(text)
@@ -128,7 +128,7 @@ def create_ticket(
     tickets_dir = docs_root / "tickets"
     if not tickets_dir.is_dir():
         raise FileNotFoundError(
-            f"no tickets/ directory under {docs_root} — run 'specdocs init' first"
+            f"no tickets/ directory under {docs_root} — run 'specmydoc init' first"
         )
     if epic is not None and not _epic_exists(docs_root, epic):
         raise ValueError(f"unknown epic '{epic}': no such epic in product/ or archive/")
@@ -160,7 +160,7 @@ def create_epic(
     product_dir = docs_root / "product"
     if not product_dir.is_dir():
         raise FileNotFoundError(
-            f"no product/ directory under {docs_root} — run 'specdocs init' first"
+            f"no product/ directory under {docs_root} — run 'specmydoc init' first"
         )
 
     epic_id = next_id(docs_root, "ep")

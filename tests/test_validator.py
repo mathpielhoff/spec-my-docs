@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from conftest import make_epic, make_ticket, write_doc
-from specdocs.validator import validate_docs
+from specmydoc.validator import validate_docs
 
 
 def issues_by_message(report, fragment):
@@ -26,7 +26,7 @@ def test_missing_docs_dir(tmp_path):
 def test_directory_without_docs_structure(tmp_path):
     report = validate_docs(tmp_path)
     assert not report.ok
-    assert "not a SpecDocs docs directory" in report.issues[0].message
+    assert "not a SpecMyDoc docs directory" in report.issues[0].message
 
 
 def test_unknown_status_reports_field_and_line(docs_root):

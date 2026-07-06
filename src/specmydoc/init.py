@@ -9,13 +9,13 @@ from __future__ import annotations
 from importlib import resources
 from pathlib import Path
 
-from specdocs.ops import create_epic, create_ticket
+from specmydoc.ops import create_epic, create_ticket
 
 SUBDIRS = ("product", "tickets", "archive", "decisions")
 
 _SAMPLE_TICKET_BODY = """## Context
 
-This is a sample ticket created by `specdocs init` so you can see the format
+This is a sample ticket created by `specmydoc init` so you can see the format
 in action. Replace it with real work, or delete it once you have your own
 tickets.
 
@@ -62,7 +62,7 @@ this project confidently.
 
 ## Context
 
-This sample epic was created by `specdocs init`. Epics group related tickets
+This sample epic was created by `specmydoc init`. Epics group related tickets
 around one user-facing outcome; tickets reference their epic through the
 `epic` frontmatter field.
 
@@ -74,7 +74,7 @@ around one user-facing outcome; tickets reference their epic through the
 
 
 def _template_text(name: str) -> str:
-    return resources.files("specdocs").joinpath("templates", f"{name}.md").read_text(
+    return resources.files("specmydoc").joinpath("templates", f"{name}.md").read_text(
         encoding="utf-8"
     )
 

@@ -1,4 +1,4 @@
-"""Validate a /docs tree against the SpecDocs standard.
+"""Validate a /docs tree against the SpecMyDoc standard.
 
 Every issue carries the file it was found in, the line number when it can be
 determined, and the frontmatter field it relates to — so both humans and CI
@@ -17,7 +17,7 @@ from typing import Any
 
 from jsonschema import Draft202012Validator
 
-from specdocs.parser import Document, ParseError, parse_file
+from specmydoc.parser import Document, ParseError, parse_file
 
 #: Directories of a /docs tree mapped to the document type they contain.
 TYPED_DIRS = {
@@ -87,7 +87,7 @@ class Report:
 
 def load_schema(doc_type: str) -> dict[str, Any]:
     """Load the packaged JSON Schema for a document type (ticket, epic, decision)."""
-    schema_file = resources.files("specdocs").joinpath("schemas", f"{doc_type}.json")
+    schema_file = resources.files("specmydoc").joinpath("schemas", f"{doc_type}.json")
     return json.loads(schema_file.read_text(encoding="utf-8"))
 
 
@@ -204,9 +204,9 @@ def validate_docs(docs_root: Path) -> Report:
             Issue(
                 file=str(docs_root),
                 message=(
-                    "not a SpecDocs docs directory: expected at least one of "
+                    "not a SpecMyDoc docs directory: expected at least one of "
                     "product/, tickets/, decisions/, archive/ "
-                    "(run 'specdocs init' to create one)"
+                    "(run 'specmydoc init' to create one)"
                 ),
             )
         )

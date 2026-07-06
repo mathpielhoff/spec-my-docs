@@ -1,6 +1,6 @@
 """Parse markdown documents with YAML frontmatter.
 
-A SpecDocs document is a markdown file that starts with a YAML frontmatter
+A SpecMyDoc document is a markdown file that starts with a YAML frontmatter
 block delimited by ``---`` lines. This module splits a file into its
 frontmatter (as a dict) and its markdown body, and records the line number of
 every top-level frontmatter field so validation errors can point at the exact
@@ -30,7 +30,7 @@ class ParseError(Exception):
 
 @dataclass
 class Document:
-    """A parsed SpecDocs document."""
+    """A parsed SpecMyDoc document."""
 
     path: Path | None
     frontmatter: dict[str, Any]

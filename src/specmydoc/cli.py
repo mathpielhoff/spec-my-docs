@@ -1,4 +1,4 @@
-"""specdocs command line interface."""
+"""specmydoc command line interface."""
 
 from __future__ import annotations
 
@@ -7,10 +7,10 @@ from pathlib import Path
 
 import click
 
-from specdocs import STANDARD_VERSION, __version__
-from specdocs.init import init_docs
-from specdocs.ops import archive_done, create_epic, create_ticket, find_next_ticket
-from specdocs.validator import validate_docs
+from specmydoc import STANDARD_VERSION, __version__
+from specmydoc.init import init_docs
+from specmydoc.ops import archive_done, create_epic, create_ticket, find_next_ticket
+from specmydoc.validator import validate_docs
 
 _DOCS_ARG = click.argument(
     "path",
@@ -21,18 +21,20 @@ _DOCS_ARG = click.argument(
 
 
 @click.group(context_settings={"help_option_names": ["-h", "--help"]})
-@click.version_option(__version__, message=f"specdocs {__version__} (standard v{STANDARD_VERSION})")
+@click.version_option(
+    __version__, message=f"specmydoc {__version__} (standard v{STANDARD_VERSION})"
+)
 def main() -> None:
     """Specs and tickets as markdown in your repo — structured for AI coding agents.
 
     Typical flow:
 
     \b
-      specdocs init                 # create the /docs tree
-      specdocs new ticket "Title"   # add work
-      specdocs validate             # check everything against the standard
-      specdocs next                 # what should be picked up next?
-      specdocs archive --apply      # move done tickets to /archive
+      specmydoc init                 # create the /docs tree
+      specmydoc new ticket "Title"   # add work
+      specmydoc validate             # check everything against the standard
+      specmydoc next                 # what should be picked up next?
+      specmydoc archive --apply      # move done tickets to /archive
 
     Full standard: https://github.com/mathpielhoff/spec-my-docs/blob/main/spec/standard.md
     """
@@ -47,8 +49,8 @@ def init(path: Path, empty: bool) -> None:
     Safe to re-run: existing files are never overwritten.
 
     \b
-      specdocs init
-      specdocs init docs --empty
+      specmydoc init
+      specmydoc init docs --empty
     """
     created = init_docs(path, empty=empty)
     if not created:
@@ -58,7 +60,7 @@ def init(path: Path, empty: bool) -> None:
         kind = "dir " if item.is_dir() else "file"
         click.echo(f"  created {kind}  {item}")
     click.secho(f"\n✓ Initialized {path}", fg="green")
-    click.echo("Next: edit docs/architecture.md, then run 'specdocs validate'.")
+    click.echo("Next: edit docs/architecture.md, then run 'specmydoc validate'.")
 
 
 @main.command()
@@ -78,8 +80,8 @@ def validate(path: Path, output_format: str) -> None:
     gate CI.
 
     \b
-      specdocs validate
-      specdocs validate examples/todo-app/docs --format json
+      specmydoc validate
+      specmydoc validate examples/todo-app/docs --format json
     """
     report = validate_docs(path)
     if output_format == "json":
@@ -118,8 +120,8 @@ def next_ticket(path: Path, output_format: str) -> None:
     lower ticket ID.
 
     \b
-      specdocs next
-      specdocs next docs --format json
+      specmydoc next
+      specmydoc next docs --format json
     """
     ticket = find_next_ticket(path)
     if output_format == "json":
@@ -171,8 +173,8 @@ def new_ticket(title: str, epic: str, priority: int, docs_dir: Path) -> None:
     """Create a ticket in draft status.
 
     \b
-      specdocs new ticket "Export tasks as CSV"
-      specdocs new ticket "Export tasks as CSV" --epic ep-007 --priority 2
+      specmydoc new ticket "Export tasks as CSV"
+      specmydoc new ticket "Export tasks as CSV" --epic ep-007 --priority 2
     """
     try:
         path = create_ticket(docs_dir, title, epic=epic, priority=priority)
@@ -196,7 +198,7 @@ def new_epic(title: str, docs_dir: Path) -> None:
     """Create an epic in draft status.
 
     \b
-      specdocs new epic "Team collaboration"
+      specmydoc new epic "Team collaboration"
     """
     try:
         path = create_epic(docs_dir, title)
@@ -217,8 +219,8 @@ def archive(path: Path, apply_moves: bool) -> None:
     """Move done tickets from tickets/ to archive/ (dry-run by default).
 
     \b
-      specdocs archive           # preview
-      specdocs archive --apply   # move the files
+      specmydoc archive           # preview
+      specmydoc archive --apply   # move the files
     """
     try:
         moves = archive_done(path, apply=apply_moves)

@@ -33,7 +33,7 @@ jobs:
       - run: pytest
 
   dogfood:
-    name: Dogfood (validate our own example with specdocs)
+    name: Dogfood (validate our own example with specmydoc)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -42,11 +42,11 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install .
       - name: Validate the todo-app example
-        run: specdocs validate examples/todo-app/docs
+        run: specmydoc validate examples/todo-app/docs
       - name: Show the next ticket of the example
-        run: specdocs next examples/todo-app/docs
+        run: specmydoc next examples/todo-app/docs
       - name: Smoke-test init on a fresh tree
         run: |
-          specdocs init "$RUNNER_TEMP/smoke/docs"
-          specdocs validate "$RUNNER_TEMP/smoke/docs"
-          specdocs next "$RUNNER_TEMP/smoke/docs"
+          specmydoc init "$RUNNER_TEMP/smoke/docs"
+          specmydoc validate "$RUNNER_TEMP/smoke/docs"
+          specmydoc next "$RUNNER_TEMP/smoke/docs"

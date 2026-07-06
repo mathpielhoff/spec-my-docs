@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from specdocs.parser import ParseError, parse_file, parse_text
+from specmydoc.parser import ParseError, parse_file, parse_text
 
 
 def test_parses_frontmatter_body_and_field_lines():

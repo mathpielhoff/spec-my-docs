@@ -1,19 +1,19 @@
-# SpecDocs
+# SpecMyDoc
 
 **Specs and tickets as markdown in your repo — structured for AI coding agents.**
 
 [![CI](https://github.com/mathpielhoff/spec-my-docs/actions/workflows/ci.yml/badge.svg)](https://github.com/mathpielhoff/spec-my-docs/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/specdocs)](https://pypi.org/project/specdocs/)
+[![PyPI](https://img.shields.io/pypi/v/specmydoc)](https://pypi.org/project/specmydoc/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Standard](https://img.shields.io/badge/standard-v1.0-informational)](spec/standard.md)
 
-<!-- demo.gif: `specdocs init`, then "take the next ticket" in Claude Code.
+<!-- demo.gif: `specmydoc init`, then "take the next ticket" in Claude Code.
      Recorded on examples/todo-app — see the launch checklist. -->
 
 ## Why
 
 Coding agents are only as good as the context you give them — and that
-context usually lives in an issue tracker the agent can't see. SpecDocs
+context usually lives in an issue tracker the agent can't see. SpecMyDoc
 moves it into the repo: specs, tickets, and decisions as markdown files with
 YAML frontmatter under `/docs`, versioned with your code. An agent scans a
 hundred tickets by reading frontmatter alone, loads only what it needs, and
@@ -25,13 +25,13 @@ schemas, MIT — any tool can read or write the format.
 **1. Install** (any of):
 
 ```bash
-pipx install specdocs      # or: uvx specdocs, pip install specdocs
+pipx install specmydoc      # or: uvx specmydoc, pip install specmydoc
 ```
 
 **2. Create your `/docs`:**
 
 ```bash
-specdocs init
+specmydoc init
 # docs/architecture.md, product/, tickets/, archive/, decisions/
 # + one sample epic and two sample tickets
 ```
@@ -39,7 +39,7 @@ specdocs init
 **3. Validate — locally and in CI:**
 
 ```bash
-specdocs validate
+specmydoc validate
 # ✓ 3 file(s) valid in docs
 ```
 
@@ -96,7 +96,7 @@ a commit.
 | | |
 | --- | --- |
 | [**The standard**](spec/standard.md) | The full format specification (v1.0) — directory layout, frontmatter contracts, status transitions, conventions. |
-| [**CLI**](src/specdocs/) | `specdocs init · validate · next · new ticket/epic · archive`. Zero config, errors that say what to fix. |
+| [**CLI**](src/specmydoc/) | `specmydoc init · validate · next · new ticket/epic · archive`. Zero config, errors that say what to fix. |
 | [**GitHub Action**](action/) | Validate `/docs` on every PR in five lines of YAML. |
 | [**Claude Code skills**](skills/) | `take-next-ticket`, `finish-ticket`, `propose-ticket`, `scope-feature`. |
 | [**Example project**](examples/todo-app/) | A realistic, fully-populated `/docs` — validated by this repo's own CI. |
@@ -116,19 +116,19 @@ jobs:
 ### CLI at a glance
 
 ```bash
-specdocs init                # create the /docs tree (--empty to skip samples)
-specdocs validate            # check everything; exit 1 on errors (CI-friendly)
-specdocs next                # highest-priority ready ticket with satisfied deps
-specdocs new ticket "Title" --epic ep-007
-specdocs new epic "Title"
-specdocs archive --apply     # move done tickets to /archive (dry-run without --apply)
+specmydoc init                # create the /docs tree (--empty to skip samples)
+specmydoc validate            # check everything; exit 1 on errors (CI-friendly)
+specmydoc next                # highest-priority ready ticket with satisfied deps
+specmydoc new ticket "Title" --epic ep-007
+specmydoc new epic "Title"
+specmydoc archive --apply     # move done tickets to /archive (dry-run without --apply)
 ```
 
 ## Want a board on top of your `/docs`?
 
 The files are the source of truth — but if you want a visual board,
 AI-assisted scoping, and a hosted MCP server on top of your `/docs`, that's
-**Spec My Docs**, the hosted companion to this standard.
+**SpecMyDoc Cloud**, the hosted companion to this standard.
 <!-- TODO before launch: link + board screenshot -->
 
 ## Contributing & roadmap
@@ -138,7 +138,7 @@ the standard go through [RFC issues](https://github.com/mathpielhoff/spec-my-doc
 
 Short roadmap (star the repo to follow):
 
-- **v0.2** — `specdocs board` (terminal kanban view), watch mode for validate
+- **v0.2** — `specmydoc board` (terminal kanban view), watch mode for validate
 - **v0.3** — reference MCP server (`next_ticket`, `get_ticket`, `update_status`)
 - **Standard v1.1** — namespaced extension fields (RFC open)
 
