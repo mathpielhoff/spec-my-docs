@@ -36,6 +36,12 @@ specmydoc init
 # + one sample epic and two sample tickets
 ```
 
+`init` scaffolds the tree — it can't read your code, so `architecture.md`
+starts as a template. On an existing project, copy the skills (step 4) and ask
+Claude Code to **"set up SpecMyDoc here"**: the [`init-docs`](skills/init-docs/)
+skill scans the whole repo and writes a real `architecture.md` plus a grounded
+starting backlog.
+
 **3. Validate — locally and in CI:**
 
 ```bash
@@ -98,7 +104,7 @@ a commit.
 | [**The standard**](spec/standard.md) | The full format specification (v1.0) — directory layout, frontmatter contracts, status transitions, conventions. |
 | [**CLI**](src/specmydoc/) | `specmydoc init · validate · next · new ticket/epic · archive`. Zero config, errors that say what to fix. |
 | [**GitHub Action**](action/) | Validate `/docs` on every PR in five lines of YAML. |
-| [**Claude Code skills**](skills/) | `take-next-ticket`, `finish-ticket`, `propose-ticket`, `scope-feature`. |
+| [**Claude Code skills**](skills/) | `init-docs`, `scope-feature`, `propose-ticket`, `take-next-ticket`, `finish-ticket`. |
 | [**Example project**](examples/todo-app/) | A realistic, fully-populated `/docs` — validated by this repo's own CI. |
 | [**Templates**](templates/) | Starting files for tickets, epics, decisions, architecture. |
 

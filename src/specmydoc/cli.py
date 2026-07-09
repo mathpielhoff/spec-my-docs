@@ -60,7 +60,11 @@ def init(path: Path, empty: bool) -> None:
         kind = "dir " if item.is_dir() else "file"
         click.echo(f"  created {kind}  {item}")
     click.secho(f"\n✓ Initialized {path}", fg="green")
-    click.echo("Next: edit docs/architecture.md, then run 'specmydoc validate'.")
+    click.echo("Next: fill in docs/architecture.md, then run 'specmydoc validate'.")
+    click.echo(
+        "Tip: in Claude Code, the 'init-docs' skill scans your project and writes "
+        "a real architecture.md and starting backlog for you."
+    )
 
 
 @main.command()
